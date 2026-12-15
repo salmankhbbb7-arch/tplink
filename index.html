@@ -11,127 +11,193 @@
             background-color: #f5f5f5;
             color: #333;
             display: flex;
-            justify-content: center;
-            align-items: center;
+            flex-direction: column;
             min-height: 100vh;
         }
-        .container {
+
+        /* Top Bar */
+        .top-bar {
+            background: #fff;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .logo img {
+            height: 25px;
+        }
+        .status {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #00a3d9;
+            border-radius: 50%;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            flex: 1;
+            max-width: 1000px;
+            margin: 20px auto;
             width: 100%;
-            max-width: 400px;
+            padding: 0 10px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 200px;
+            background: #fff;
+            border-radius: 4px;
+            padding: 15px 0;
+            margin-right: 15px;
+            display: none; /* Hidden on mobile initially */
+        }
+        @media(min-width: 768px) { .sidebar { display: block; } }
+        
+        .menu-item {
+            padding: 10px 20px;
+            font-size: 14px;
+            color: #666;
+            cursor: default;
+        }
+        .menu-item.active {
+            background: #e6f7ff;
+            color: #00a3d9;
+            font-weight: bold;
+            border-left: 3px solid #00a3d9;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
             background: #fff;
             padding: 20px;
             border-radius: 4px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #00a3d9;
-            margin-bottom: 10px;
-        }
-        .status-bar {
-            background: #e6f7ff;
-            color: #00a3d9;
-            padding: 5px 10px;
-            border-radius: 4px;
-            text-align: center;
-            font-size: 12px;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
+
         h2 {
-            font-size: 20px;
+            font-size: 18px;
             margin-bottom: 20px;
-            text-align: center;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
         }
+
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             position: relative;
         }
         label {
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
             font-size: 14px;
-            color: #666;
+            color: #555;
         }
         input {
             width: 100%;
-            padding: 12px;
+            padding: 10px;
             border: 1px solid #ccc;
-            border-radius: 4px;
-            font-size: 16px;
-            outline: none;
+            border-radius: 3px;
+            font-size: 14px;
         }
         input:focus {
             border-color: #00a3d9;
+            outline: none;
         }
-        /* Eye Icon Styles */
+
+        /* Eye Icon */
         .eye-icon {
             position: absolute;
             right: 10px;
             top: 35px;
             cursor: pointer;
-            font-size: 18px;
+            font-size: 16px;
             color: #999;
         }
+
         button {
             width: 100%;
             padding: 12px;
             background-color: #00a3d9;
             color: white;
             border: none;
-            border-radius: 4px;
-            font-size: 16px;
+            border-radius: 3px;
+            font-size: 14px;
             font-weight: bold;
             cursor: pointer;
         }
-        button:hover {
-            background-color: #008bbf;
-        }
+        button:hover { background-color: #008bbf; }
+
         .footer {
             text-align: center;
             font-size: 11px;
             color: #aaa;
-            margin-top: 20px;
+            padding: 15px;
+            background: #fff;
+            border-top: 1px solid #eee;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="header">
-        <div class="logo">TP-Link</div>
+<!-- Top Navigation -->
+<div class="top-bar">
+    <div class="logo">
+        <!-- TP-Link Logo Image -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/TP-Link_logo.svg/2560px-TP-Link_logo.svg.png" alt="TP-Link">
     </div>
-    
-    <div class="status-bar">● Online</div>
-
-    <h2>Welcome</h2>
-
-    <form id="loginForm">
-        <div class="form-group">
-            <label>User Name</label>
-            <input type="text" value="admin" readonly style="background: #f9f9f9;">
-        </div>
-
-        <div class="form-group">
-            <label>Password</label>
-            <!-- Type is Text so it shows by default -->
-            <input type="text" id="passwordInput" placeholder="Enter your password" required>
-            <span class="eye-icon" onclick="togglePassword()">👁️</span>
-        </div>
-
-        <button type="submit">Sign In</button>
-    </form>
-
-    <div class="footer">
-        © 2026 TP-Link Technologies Co., Ltd.<br>
-        Firmware Version: TL-WR841N_V14
+    <div class="status">
+        <span class="dot"></span> Online
     </div>
 </div>
+
+<div class="main-container">
+    <!-- Sidebar Menu -->
+    <div class="sidebar">
+        <div class="menu-item">Home</div>
+        <div class="menu-item active">Quick Setup</div>
+        <div class="menu-item">Wireless</div>
+        <div class="menu-item">DHCP</div>
+        <div class="menu-item">Firewall</div>
+        <div class="menu-item">System Tools</div>
+    </div>
+
+    <!-- Login Form Area -->
+    <div class="content">
+        <h2>Welcome to TP-Link Router</h2>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label>User Name</label>
+                <input type="text" value="admin" readonly style="background: #f9f9f9; color: #888;">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <!-- Password field starts visible -->
+                <input type="text" id="passwordInput" placeholder="Enter your password" required autocomplete="off">
+                <span class="eye-icon" onclick="togglePassword()">👁️</span>
+            </div>
+
+            <button type="submit">Sign In</button>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">
+    © 2026 TP-Link Technologies Co., Ltd.<br>
+    Firmware Version: TL-WR841N_V14
+</footer>
 
 <script>
     // --- YOUR CONFIGURATION ---
